@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "total": { "type": "integer" },
+    "used": { "type": "integer" },
+    "queued": { "type": "integer" },
+    "pending": { "type": "integer" },
+    "warmReady": { "type": "integer" },
+    "warmTotal": { "type": "integer" },
+    "hotReady": { "type": "integer" },
+    "hotTotal": { "type": "integer" },
+    "warmSlots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "browser": { "type": "string" },
+          "protocol": { "type": "string" },
+          "pool": { "type": "string" },
+          "reservedBy": { "type": ["string", "null"] },
+          "sessionCount": { "type": "integer" },
+          "ageSec": { "type": "integer" },
+          "recycling": { "type": "boolean" },
+          "recyclePending": { "type": "boolean" }
+        },
+        "required": ["id", "browser", "protocol", "pool", "sessionCount", "ageSec", "recycling", "recyclePending"]
+      }
+    },
+    "hotSlots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "browser": { "type": "string" },
+          "protocol": { "type": "string" },
+          "pool": { "type": "string" },
+          "reservedBy": { "type": ["string", "null"] },
+          "sessionCount": { "type": "integer" },
+          "ageSec": { "type": "integer" },
+          "recycling": { "type": "boolean" },
+          "recyclePending": { "type": "boolean" }
+        },
+        "required": ["id", "browser", "protocol", "pool", "sessionCount", "ageSec", "recycling", "recyclePending"]
+      }
+    },
+    "poolRouting": {
+      "type": "object",
+      "properties": {
+        "warmServed": { "type": "integer" },
+        "coldServed": { "type": "integer" },
+        "warmFallbacks": { "type": "integer" },
+        "recent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "session": { "type": "string" },
+              "pool": { "type": "string" },
+              "requested": { "type": "string" },
+              "at": { "type": "string" }
+            },
+            "required": ["session", "pool", "requested", "at"]
+          }
+        }
+      },
+      "required": ["warmServed", "coldServed", "warmFallbacks", "recent"]
+    },
+    "browsers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "count": { "type": "integer" },
+              "sessions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "container": { "type": "string" },
+                    "containerInfo": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "ip": { "type": "string" }
+                      },
+                      "required": ["id", "ip"]
+                    },
+                    "vnc": { "type": "boolean" },
+                    "screen": { "type": "string" },
+                    "caps": { "type": "object" },
+                    "started": { "type": "string" },
+                    "servedPool": { "type": "string" }
+                  },
+                  "required": ["id", "container", "containerInfo", "vnc", "screen", "caps", "started", "servedPool"]
+                }
+              }
+            },
+            "required": ["count", "sessions"]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "total",
+    "used",
+    "queued",
+    "pending",
+    "warmReady",
+    "warmTotal",
+    "hotReady",
+    "hotTotal",
+    "warmSlots",
+    "hotSlots",
+    "poolRouting",
+    "browsers"
+  ]
+}
