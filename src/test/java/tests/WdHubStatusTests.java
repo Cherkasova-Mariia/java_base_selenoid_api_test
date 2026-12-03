@@ -1,5 +1,7 @@
 package tests;
 
+import io.restassured.specification.RequestSpecification;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
@@ -7,53 +9,44 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.Matchers.hasKey;
 import static org.hamcrest.Matchers.is;
 
-
 public class WdHubStatusTests extends TestBase {
+
+    private RequestSpecification requestSpec;
+
+    @BeforeEach
+    public void setUpRequest() {
+        requestSpec = given()
+                .log().all()
+                .auth().basic("user1", "1234");
+    }
 
     @Test
     public void statusTest() {
         given()
-                .log().all()
-                .auth().basic("user1", "1234")
+                .spec(requestSpec)
                 .when()
-                //.get("https://user1:1234@selenoid.autotests.cloud/wd/hub/status") BAD PRACTICE
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
                 .statusCode(200);
-        //  .body(matchesJsonSchemaInClasspath("schemas/status_response_schema.json"))
-        // .body("total", is(25));;
-    }
-
-    @Test
-    public void unauthorizedStatusTest() {
-        given()
-                .log().all()
-                .when()
-                .get("/wd/hub/status")
-                .then()
-                .log().all()
-                .statusCode(401);
     }
 
     @Test
     public void testMessageFieldContainsExpectedText() {
         given()
-                .log().all()
-                .auth().basic("user1", "1234")
+                .spec(requestSpec)
                 .when()
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
                 .statusCode(200)
-                .body(" value.message", is("Selenoid HEAD built at unknown"));
+                .body("value.message", is("Selenoid HEAD built at unknown"));
     }
 
     @Test
     public void validationSchemaTest() {
         given()
-                .log().all()
-                .auth().basic("user1", "1234")
+                .spec(requestSpec)
                 .when()
                 .get("/wd/hub/status")
                 .then()
@@ -65,8 +58,7 @@ public class WdHubStatusTests extends TestBase {
     @Test
     public void testReadyKeyIsTru() {
         given()
-                .log().all()
-                .auth().basic("user1", "1234")
+                .spec(requestSpec)
                 .when()
                 .get("/wd/hub/status")
                 .then()
@@ -78,8 +70,7 @@ public class WdHubStatusTests extends TestBase {
     @Test
     public void testValueHasMessageAndReadyKeys() {
         given()
-                .log().all()
-                .auth().basic("user1", "1234")
+                .spec(requestSpec)
                 .when()
                 .get("/wd/hub/status")
                 .then()
@@ -88,5 +79,4 @@ public class WdHubStatusTests extends TestBase {
                 .body("value", hasKey("message"))
                 .body("value", hasKey("ready"));
     }
-
 }

@@ -103,5 +103,4 @@ public class StatusTests extends TestBase{
                 .body(matchesJsonSchemaInClasspath("schemas/status_response_schema.json"))
                 .body("total", is(25));;
     }
-
 }
